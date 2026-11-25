@@ -1928,10 +1928,12 @@ cells are gathered after its caption. Keys are case-insensitive.
 
 A sidenote or margin note in a table cell (a `cite` as above, or a `sidenote` / `[^x]` sidenote) keeps its
 number in the cell, and on a wide screen and on paper its text goes to the margin column at the height of
-its row. Such a note is placed on its own, so it does not stack below a note just above it: move it with
-an `offset` when two collide. Where the margin column is taken or the table is itself in the margin or in
-a footnote (a full-width table, a table inside `fullwidth`, a `margintable`, a real footnote), the note is
-set as a small block under the cell's text instead. On a phone it opens under the cell's text, as any note.
+its row, or just below the table's caption or the cell note before it when these reach that far (by CSS anchor
+positioning; a browser without it keeps the note at its row). It does not stack with the notes of the text
+around the table, nor with a bottom-aligned caption (`captionpos="bottom"`): move it with an `offset` when two
+collide. Where the margin column is taken or the table is itself in the margin or in a footnote (a full-width
+table, a table inside `fullwidth`, a `margintable`, a real footnote), the note is set as a small block under the
+cell's text instead. On a phone it opens under the cell's text, as any note.
 It is set in the margin face of the other notes (serif by default, as `\@tufte@marginfont`), not in the
 sans face of the table.
 

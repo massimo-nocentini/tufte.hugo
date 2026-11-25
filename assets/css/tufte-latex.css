@@ -2778,9 +2778,10 @@ blockquote.alert {
    cell: the note is placed absolutely in the note column of the section
    instead (27.5% wide, right edge at 88%), at the height of its row, as
    the notes of a run-in h4 (§6). The section is the containing block, so
-   the wrapper's overflow does not clip it. Same limit as there: such a
-   note does not stack with the floats around it (move it with an
-   offset). In a caption-bottom table figure (position: relative) the
+   the wrapper's overflow does not clip it. Such a note does not stack
+   with the floats around it, except below its table's own caption and
+   notes (the anchors after this block); elsewhere move it with an
+   offset. In a caption-bottom table figure (position: relative) the
    figure is the containing block (55% of the section: 50%, -60%; in a
    list item, dd or quote see the rules after this block). Where
    the note column is taken by the table (fullwidth tables, a table in
@@ -2816,6 +2817,46 @@ blockquote.alert {
         min-width: 0;
         max-width: none;
         margin: 0.3rem 0 0;
+    }
+}
+
+/* A cell note stacks below its table's caption and below the cell notes
+   before it, by CSS anchor positioning: its top is the top of its mark or
+   the bottom of the note before it (both named --tufte-cell-note, the
+   last one before it in the table), whichever is lower; the margin and
+   the offset come on top. The mark is the cell's first one, or the cell
+   itself when that one is not displayed (a margin note's); a later note
+   of the cell follows the first. A caption-bottom caption is no anchor:
+   it ends at the foot of the table, below the rows. The scopes keep each
+   table to itself. No position-anchor: the notes have no default anchor,
+   so they neither scroll with the wrapper nor hide with their mark.
+   The anchors have no fallback: with nothing above it in the table, a
+   note's top is invalid, so auto, and the note stays at its row, as it
+   does without anchor positioning. */
+@supports (top: anchor(--a top)) and (anchor-scope: --a) {
+    @media (width > 760px), print {
+        figure.tufte-table,
+        div.table-wrapper:not(figure.tufte-table *) {
+            anchor-scope: --tufte-cell-note;
+        }
+
+        figure.tufte-table:not(.fullwidth, .caption-bottom) > .marginnote.caption {
+            anchor-name: --tufte-cell-note;
+        }
+
+        section div.table-wrapper :is(td, th):has(.sidenote, .marginnote) {
+            anchor-scope: --tufte-cell-mark;
+        }
+
+        section div.table-wrapper :is(td, th):has(.sidenote, .marginnote),
+        section div.table-wrapper :is(td, th) label.margin-toggle:first-of-type {
+            anchor-name: --tufte-cell-mark;
+        }
+
+        section div.table-wrapper :is(td, th) :is(.sidenote, .marginnote) {
+            anchor-name: --tufte-cell-note;
+            top: max(anchor(--tufte-cell-mark top), anchor(--tufte-cell-note bottom));
+        }
     }
 }
 
