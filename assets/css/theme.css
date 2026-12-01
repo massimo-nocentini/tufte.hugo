@@ -205,11 +205,18 @@ li[id] {
 .site-header {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
+    align-items: center;
     justify-content: space-between;
     gap: 0.5rem 2rem;
     max-width: 90%;
     padding-top: 2.5rem;
+}
+
+.site-header-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    margin-left: auto;
 }
 
 .site-header > nav {
@@ -244,15 +251,108 @@ a.site-title:visited {
     color: var(--tufte-muted);
 }
 
+/* Theme toggle button (sun in dark mode, moon in light mode). */
+.site-theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.25rem 0.35rem;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    background: transparent;
+    color: var(--tufte-muted);
+    cursor: pointer;
+    line-height: 1;
+}
+
+.site-theme-toggle:hover {
+    color: var(--tufte-fg);
+    border-color: var(--tufte-rule);
+}
+
+.site-theme-toggle .theme-icon-sun {
+    display: none;
+}
+
+.site-theme-toggle .theme-icon-moon {
+    display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .site-theme-toggle .theme-icon-sun {
+        display: block;
+    }
+
+    :root:not([data-theme="light"]) .site-theme-toggle .theme-icon-moon {
+        display: none;
+    }
+}
+
+:root[data-theme="dark"] .site-theme-toggle .theme-icon-sun {
+    display: block;
+}
+
+:root[data-theme="dark"] .site-theme-toggle .theme-icon-moon {
+    display: none;
+}
+
+/* Collapsed top-bar navigation menu. */
+.site-nav-menu {
+    position: relative;
+}
+
+.site-nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.2rem 0.45rem;
+    border: 1px solid var(--tufte-rule);
+    border-radius: 3px;
+    background: transparent;
+    color: var(--tufte-muted);
+    font-family: var(--tufte-sans);
+    font-size: 1.05rem;
+    font-variant: small-caps;
+    font-variant-caps: all-small-caps;
+    letter-spacing: 0.06em;
+    line-height: 1.3;
+    list-style: none;
+    cursor: pointer;
+    user-select: none;
+}
+
+.site-nav-toggle::-webkit-details-marker {
+    display: none;
+}
+
+.site-nav-toggle:hover,
+.site-nav-menu[open] > .site-nav-toggle {
+    color: var(--tufte-fg);
+    border-color: var(--tufte-fg);
+}
+
+.site-nav-menu > nav {
+    position: absolute;
+    z-index: 30;
+    top: calc(100% + 0.45rem);
+    inset-inline-end: 0;
+    min-width: 11rem;
+    padding: 0.45rem 0;
+    border: 1px solid var(--tufte-rule);
+    border-radius: 2px;
+    background: var(--tufte-bg);
+    box-shadow: 0 0.3rem 1rem rgb(0 0 0 / 0.12);
+}
+
 ul.site-nav {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem 1.4rem;
+    flex-direction: column;
+    gap: 0;
     margin: 0;
     padding: 0;
     width: auto;
     list-style: none;
-    font-size: 1.15rem;
+    font-size: 1.1rem;
     line-height: 1.6;
 }
 
@@ -266,13 +366,17 @@ li.site-nav-item:not(:first-child) {
 
 .site-nav a:link,
 .site-nav a:visited {
+    display: block;
+    padding: 0.25rem 1rem;
     text-decoration: none;
     color: var(--tufte-muted);
+    white-space: nowrap;
 }
 
 .site-nav a:hover {
     color: var(--tufte-fg);
-    text-decoration: underline;
+    background: var(--tufte-tint);
+    text-decoration: none;
 }
 
 .site-nav .active > a,
@@ -1890,8 +1994,13 @@ figure.video video {
         padding-top: 1.5rem;
     }
 
-    .site-search {
+    .site-header-controls {
         flex-basis: 100%;
+        margin-left: 0;
+    }
+
+    .site-search {
+        flex: 1 1 auto;
     }
 
     .site-search input[type="search"] {
@@ -2194,6 +2303,9 @@ html[dir="rtl"] div.table-wrapper :is(th, td):only-child {
     }
 
     .site-header nav,
+    .site-header-controls,
+    .site-theme-toggle,
+    .site-nav-menu,
     .site-nav,
     .site-search,
     .search-page-form,

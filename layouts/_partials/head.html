@@ -1,6 +1,8 @@
 {{- /* Everything inside <head>. Site additions go in head_custom.html. */ -}}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+{{- /* Apply a stored colour-scheme choice before first paint to avoid flash. */}}
+<script>(function(){try{var t=localStorage.getItem('tufte-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
 {{- if .IsHome }}
 <title>{{ site.Title }}</title>
 {{- else }}
